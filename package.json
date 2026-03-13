@@ -1,0 +1,30 @@
+{
+  "name": "dual-ai-guardrails",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Safety and guardrails middleware for DUAL token operations",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "demo": "node src/demo.js",
+    "test-rate-limit": "node --eval \"import('./src/rate-limiter.js').then(m => { const r = new m.RateLimiter({ perMinute: 5, perHour: 20 }); console.log('Rate limiter test:'); for(let i = 0; i < 7; i++) { const res = r.check('test-op'); console.log(`Request ${i+1}:`, res); } })\""
+  },
+  "keywords": [
+    "dual",
+    "ai",
+    "safety",
+    "guardrails",
+    "rate-limiting",
+    "approval-workflow",
+    "audit-logging"
+  ],
+  "author": "DUAL Network",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
